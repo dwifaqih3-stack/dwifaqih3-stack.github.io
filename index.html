@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faqih Dwi | Statistisi</title>
+  <meta name="description" content="Portofolio statistisi: analisis data, pemodelan statistik, dan visualisasi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1; --surface: rgba(255,255,255,.72); --solid: #ffffff;
+      --text: #172033; --muted: #5a6477; --line: rgba(23,32,51,.10);
+      --accent: #2f5bea; --accent2: #14b8a6; --glow: rgba(47,91,234,.16);
+      --shadow: 0 10px 30px rgba(23,32,51,.07);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0c1018; --surface: rgba(24,31,44,.70); --solid: #161d2a;
+      --text: #e9edf5; --muted: #98a3b8; --line: rgba(233,237,245,.10);
+      --accent: #7aa2ff; --accent2: #2dd4bf; --glow: rgba(122,162,255,.18);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--sans);
+           transition: background .3s, color .3s; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+
+    /* progress bar */
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50;
+                background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+    /* nav */
+    nav { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          background: color-mix(in srgb, var(--bg) 75%, transparent); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+    .logo { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: .93rem;
+             overflow-x: auto; scrollbar-width: none; }
+    nav ul a { color: var(--muted); font-weight: 500; transition: color .2s; white-space: nowrap; }
+    nav ul a:hover { color: var(--text); }
+    #theme { border: 1px solid var(--line); background: var(--surface); color: var(--text); width: 38px; height: 38px;
+             border-radius: 50%; cursor: pointer; font-size: 1rem; flex-shrink: 0; transition: transform .25s; }
+    #theme:hover { transform: rotate(20deg) scale(1.08); }
+
+    /* hero */
+    header.hero { position: relative; overflow: hidden; padding: 110px 0 90px; }
+    #bg { position: absolute; inset: 0; z-index: 0; }
+    .hero::before { content: ""; position: absolute; z-index: 0; width: 520px; height: 520px; right: -120px; top: -160px;
+                    background: radial-gradient(circle, var(--glow), transparent 68%); filter: blur(10px); }
+    .hero .wrap { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+               background: var(--surface); border: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 0 var(--accent2);
+           animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.3rem, 6.2vw, 4rem); line-height: 1.08; margin: 20px 0 16px;
+               letter-spacing: -.02em; }
+    .grad { background: linear-gradient(110deg, var(--accent), var(--accent2)); -webkit-background-clip: text;
+            background-clip: text; color: transparent; }
+    .role { font-size: 1.2rem; color: var(--muted); min-height: 1.9em; }
+    .role b { color: var(--text); font-weight: 600; }
+    .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 2px;
+             vertical-align: -.2em; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero p.lead { max-width: 600px; color: var(--muted); font-size: 1.06rem; margin: 6px 0 28px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: .95rem;
+           border: 1px solid var(--line); background: var(--surface); color: var(--text); margin: 0 8px 10px 0;
+           transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(110deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent2)));
+                   color: #fff; border: none; }
+
+    /* sections */
+    section { padding: 76px 0 8px; }
+    .kicker { color: var(--accent); font-weight: 600; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 6px 0 26px; letter-spacing: -.01em; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+
+    .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+            padding: 24px; box-shadow: var(--shadow); overflow: hidden;
+            transition: transform .25s, border-color .25s; --mx: 50%; --my: 0%; }
+    .card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .25s; pointer-events: none;
+                    background: radial-gradient(260px circle at var(--mx) var(--my), var(--glow), transparent 70%); }
+    .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .card:hover::before { opacity: 1; }
+    .card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.22rem; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+    .card p b { color: var(--text); font-weight: 600; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { font-size: .8rem; padding: 3px 11px; border-radius: 999px; color: var(--accent);
+            background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 500; }
+
+    /* skill bars */
+    .skill { margin-bottom: 14px; }
+    .skill div.row { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 5px; }
+    .bar { height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; border-radius: 99px;
+             background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+    .in .bar i { width: var(--lvl); }
+
+    /* gambar visualisasi proyek */
+    .shot { display: block; margin: 4px 0 16px; border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--line); background: #fff; }
+    .shot img { display: block; width: 100%; height: auto; transition: transform .4s; }
+    .shot:hover img { transform: scale(1.03); }
+    .links { margin-top: 14px; font-size: .9rem; font-weight: 500; }
+    .links a { margin-right: 14px; }
+    .note { font-size: .75rem; color: var(--muted); opacity: .8; }
+
+    /* timeline */
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 6px; }
+    .timeline li { position: relative; padding: 0 0 26px 28px; border-left: 2px solid var(--line); }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+                           background: var(--bg); border: 3px solid var(--accent); }
+    .when { color: var(--accent); font-size: .85rem; font-weight: 600; }
+    .timeline strong { display: block; font-size: 1.04rem; }
+    .timeline div.d { color: var(--muted); font-size: .95rem; }
+
+    /* contact */
+    .cta { text-align: center; padding: 54px 24px; border-radius: 24px; border: 1px solid var(--line); position: relative;
+           overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+    .cta::before { content: ""; position: absolute; inset: -40% -10% auto -10%; height: 90%; z-index: 0;
+                   background: radial-gradient(ellipse, var(--glow), transparent 70%); }
+    .cta > * { position: relative; }
+    .cta h2 { margin-bottom: 10px; }
+    .cta p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
+
+    footer { text-align: center; color: var(--muted); font-size: .86rem; padding: 54px 0 40px; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .bar i { width: var(--lvl); }
+    }
+    @media (max-width: 600px) { header.hero { padding: 80px 0 70px; } nav ul { gap: 16px; } }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Faqih<span> </span>Dwi</a>
+    <ul>
+      <li><a href="#tentang">About Me</a></li>
+      <li><a href="#keahlian">My Skills</a></li>
+      <li><a href="#proyek">My Projects</a></li>
+      <li><a href="#pengalaman">My Experience</a></li>
+      <li><a href="#kontak">My Contact</a></li>
+    </ul>
+    <button id="theme" aria-label="Ganti tema gelap/terang" title="Ganti tema">🌙</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow"><i class="dot"></i> Open for opportunities</span>
+    <h1>Mengubah data menjadi <span class="grad">keputusan yang bisa dipercaya.</span></h1>
+    <div class="role">Saya seorang <b id="typed"></b><span class="caret"></span></div>
+    <p class="lead">Saya Faqih Dwi, statistisi yang berfokus pada analisis data, pemodelan prediktif, survei dan sampling. Saya membantu menjawab pertanyaan bisnis dan penelitian dengan metode yang tepat.</p>
+    <a class="btn primary" href="#proyek">Lihat proyek</a>
+    <a class="btn" href="CV-Faqih-Dwi.pdf" download>Unduh CV</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tentang" class="reveal">
+    <div class="kicker">Tentang</div>
+    <h2>Statistik dengan konteks, bukan sekadar angka.</h2>
+    <p style="color:var(--muted);max-width:720px">Undergraduate Student, Program Studi Statistika, Universitas Muhammadiyah Semarang. Saya terbiasa mengerjakan seluruh alur analisis: merumuskan pertanyaan, membersihkan data, memilih dan menguji model, sampai mengomunikasikan hasil kepada pembaca non-teknis.</p>
+  </section>
+
+  <section id="keahlian" class="reveal">
+    <div class="kicker">Keahlian</div>
+    <h2>Perangkat dan metode</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Kemahiran perangkat lunak</h3>
+        <div class="skill"><div class="row"><span>Python</span><span>90%</span></div><div class="bar"><i style="--lvl:90%"></i></div></div>
+        <div class="skill"><div class="row"><span>R</span><span>80%</span></div><div class="bar"><i style="--lvl:80%"></i></div></div>
+        <div class="skill"><div class="row"><span>SPSS</span><span>90%</span></div><div class="bar"><i style="--lvl:90%"></i></div></div>
+      </div>
+      <div class="card">
+        <h3>Metode statistik</h3>
+        <div class="chips">
+          <span class="chip">Regresi linear &amp; logistik</span><span class="chip">GLM</span>
+          <span class="chip">Deret waktu</span><span class="chip">Uji hipotesis</span>
+          <span class="chip">Analisis multivariat</span>
+          <span class="chip">Desain eksperimen</span><span class="chip">Sampling survei</span>
+        </div>
+        <h3 style="margin-top:22px">Visualisasi &amp; pelaporan</h3>
+        <div class="chips">
+          <span class="chip">ggplot2</span>
+          <span class="chip">R Markdown</span><span class="chip">Jupyter</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyek" class="reveal">
+    <div class="kicker">Proyek</div>
+    <h2>Pekerjaan pilihan</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Exponential Regression on Survival Analysis</h3>
+        <a class="shot" href="images/survival.png" target="_blank" rel="noopener"><img src="images/survival.png" alt="Grafik hasil analisis regresi eksponensial pada data survival" loading="lazy" onerror="this.parentElement.style.display='none'"></a>
+        <p><b>Pertanyaan:</b> Apa faktor yang memengaruhi probabilitas bertahan hidup pasien?</p>
+        <p><b>Metode:</b> Regresi eksponensial pada data ketahanan hidup pasien.</p>
+        <p><b>Hasil:</b> Faktor signifikan yang memengaruhi probabilitas bertahan hidup pasien adalah usia, jenis kelamin, dan status kesehatan.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Regresi</span></div>
+        <div class="links"><a href="https://github.com/dwifaqih3-stack/Exponential-Regression-on-Survival-Analysis">Kode ↗</a></div>
+      </article>
+
+      <article class="card">
+        <h3>World Tiger Population Visualization</h3>
+        <a class="shot" href="images/tiger.png" target="_blank" rel="noopener"><img src="images/tiger.png" alt="Visualisasi persebaran populasi harimau di dunia" loading="lazy" onerror="this.parentElement.style.display='none'"></a>
+        <p><b>Pertanyaan:</b> Bagaimana persebaran populasi harimau di dunia?</p>
+        <p><b>Metode:</b> Visualisasi persebaran populasi harimau di dunia</p>
+        <p><b>Hasil:</b> Persebaran populasi harimau menunjukkan bahwa spesies ini cenderung terkonsentrasi di wilayah tropis, terutama di Asia.</p>
+        <div class="chips"><span class="chip">Visualisasi</span></div>
+        <div class="links"><a href="https://github.com/dwifaqih3-stack/World-Tiger-Population-Visualization">Kode ↗</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Coming soon...</h3>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="pengalaman" class="reveal">
+    <div class="kicker">My Experience</div>
+    <h2>Pendidikan &amp; pengalaman</h2>
+    <ul class="timeline">
+      <li><div class="when">2023 – sekarang</div><strong>S1 Statistika, Universitas Muhammadiyah Semarang</strong></li>
+      <li><div class="when">Agustus 2026 – September 2026</div><strong>Magang, Lazismu Jawa Tengah</strong>
+        <div class="d">Mengelompokkan dan menganalisis faktor yang mempengaruhi penghimpunan dana</div></li>
+    </ul>
+  </section>
+
+  <section id="kontak" class="reveal">
+    <div class="cta">
+      <h2>Mari berdiskusi tentang data Anda.</h2>
+      <p>Terbuka untuk pekerjaan penuh waktu, proyek lepas, dan kolaborasi riset.</p>
+      <a class="btn primary" href="mailto:dwifaqih3@gmail.com">dwifaqih3@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/faqih-dwi-yulianto-002686421/">LinkedIn</a>
+      <a class="btn" href="https://github.com/dwifaqih3-stack">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Faqih Dwi Yulianto · Dibuat dengan HTML, CSS, dan JavaScript · Hosting GitHub Pages</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* ---- tema gelap/terang ---- */
+  var btn = document.getElementById('theme');
+  function setTheme(t) { root.setAttribute('data-theme', t); btn.textContent = t === 'dark' ? '☀️' : '🌙'; }
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+
+  /* ---- progress scroll ---- */
+  var bar = document.getElementById('progress');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p * 100) + '%';
+  }, { passive: true });
+
+  /* ---- teks mengetik ---- */
+  var words = ['Statistisi', 'Analis Data', 'Pemodel Prediktif', 'Pencerita Data'];
+  var el = document.getElementById('typed');
+  if (reduce) { el.textContent = words[0]; }
+  else {
+    var wi = 0, ci = 0, del = false;
+    (function tick() {
+      var w = words[wi];
+      el.textContent = w.slice(0, ci);
+      if (!del && ci === w.length) { del = true; return setTimeout(tick, 1400); }
+      if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
+      ci += del ? -1 : 1;
+      setTimeout(tick, del ? 45 : 85);
+    })();
+  }
+
+  /* ---- animasi muncul saat scroll + counter ---- */
+  function countUp(n) {
+    var target = +n.dataset.count, start = null;
+    if (reduce) { n.textContent = target; return; }
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1200, 1);
+      n.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function (n) { io.observe(n); });
+
+  /* ---- cahaya kartu mengikuti kursor ---- */
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---- latar titik data (jaringan partikel) ---- */
+  var cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+  var w, h, pts = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    var r = cv.parentElement.getBoundingClientRect();
+    w = r.width; h = r.height;
+    cv.width = w * dpr; cv.height = h * dpr;
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(Math.round(w * h / 15000), 80);
+    pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    var col = getComputedStyle(root).getPropertyValue('--accent').trim();
+    ctx.fillStyle = col; ctx.strokeStyle = col;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (!reduce) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+      }
+      ctx.globalAlpha = .55;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 6.283); ctx.fill();
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+        if (d < 12000) {
+          ctx.globalAlpha = (1 - d / 12000) * .22;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  resize(); draw();
+  var rt; window.addEventListener('resize', function () {
+    clearTimeout(rt); rt = setTimeout(function () { resize(); if (reduce) draw(); }, 150);
+  });
+})();
+</script>
+</body>
+</html>
